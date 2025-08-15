@@ -3,9 +3,9 @@
 namespace App\Http\Controllers;
 
 use App\Http\Requests\StoreDeliveryRequest;
-use App\Http\Requests\UpdateDeliveryRequest;
 use App\Models\Delivery;
 use Illuminate\Http\JsonResponse;
+use Illuminate\Http\Request;
 
 /**
  * @todo remove $e->getMessage() in production
@@ -49,8 +49,11 @@ class DeliveryController extends Controller
         }
     }
 
+    
     public function show(?Delivery $delivery): JsonResponse
     {
+        // $this->authorize('view', $delivery);
+
         try {
             if (!$delivery) {
                 return response()->json([

@@ -69,4 +69,25 @@ class User extends Authenticatable implements OAuthenticatable
     public function driver(): HasOne {
         return $this->hasOne(Driver::class); 
     }
+
+    public function hasRole(string|array $roles): bool
+    {
+        $userRoles = $this->roles->pluck('name')->toArray();
+
+        if (is_array($roles)) {
+            return count(array_intersect($roles, $userRoles)) > 0;
+        }
+
+        return in_array($roles, $userRoles);
+    }
+
+    public function hasAnyRole(array $roles): bool
+    {
+        return $this->hasRole($roles);
+    }
+
+    public function isAdmin(): bool
+    {
+        return $this->hasRole('admin');
+    }
 }

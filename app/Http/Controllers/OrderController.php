@@ -3,9 +3,9 @@
 namespace App\Http\Controllers;
 
 use App\Http\Requests\StoreOrderRequest;
-use App\Http\Requests\UpdateOrderRequest;
 use App\Models\Order;
 use Illuminate\Http\JsonResponse;
+use App\Http\Requests\UpdateOrderRequest;;
 
 class OrderController extends Controller
 {
