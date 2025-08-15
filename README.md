@@ -33,6 +33,25 @@ Quick start
 - php artisan serve
 - API base URL (default): http://localhost:8000/api/v1
 
+Run with Laravel Sail (Docker)
+- Prerequisites: Docker Desktop (with WSL2 on Windows). On Windows, run commands from WSL (Ubuntu) or Git Bash.
+- Install dependencies (first time): composer install
+- Copy env: cp .env.example .env and set these Sail-friendly values:
+  - DB_CONNECTION=mysql
+  - DB_HOST=mysql
+  - DB_PORT=3306
+  - DB_DATABASE=plusmove
+  - DB_USERNAME=sail
+  - DB_PASSWORD=password
+- Generate key: php artisan key:generate
+- Start containers: ./vendor/bin/sail up -d
+- Run migrations: ./vendor/bin/sail artisan migrate
+- Install Passport keys: ./vendor/bin/sail artisan passport:install
+- Base URL (Sail): http://localhost/api/v1 (port 80 by default)
+- Run tests: ./vendor/bin/sail test
+- Stop containers: ./vendor/bin/sail down
+- Tip: You can create a shell alias for convenience: alias sail="./vendor/bin/sail" then use sail up -d, sail artisan migrate, etc.
+
 OpenAPI/Swagger documentation
 - The OpenAPI 3.0 spec is provided at: docs/openapi.yaml
 - View options:
