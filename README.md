@@ -49,6 +49,15 @@ Authentication flow
 - Me: GET /api/v1/auth/me
 - Logout: POST /api/v1/auth/logout
 
+Authorization and policies
+- Important: Authorization policies are currently NOT integrated in this project. Routes and controllers rely on authentication (Bearer tokens) but do not enforce per-resource authorization via Laravel policies/gates.
+- Implications: Any authenticated user with access to an endpoint may perform the action unless the controller explicitly restricts it.
+- How to enable policies (optional):
+  1) Register models to policies in app/Providers/AuthServiceProvider.php, e.g.:
+     protected $policies = [\App\Models\Delivery::class => \App\Policies\DeliveryPolicy::class];
+  2) Use authorization in controllers/routes: $this->authorize('view', $delivery); or middleware: ->middleware('can:view,delivery').
+  3) Ensure your User model exposes role helpers that policies rely on (e.g., isAdmin(), hasRole()).
+
 Core resources and endpoints
 - Packages: /api/v1/packages
   - GET list (paginated), POST create, GET /{id}, PUT /{id}, DELETE /{id}
